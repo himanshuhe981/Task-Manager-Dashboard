@@ -13,6 +13,7 @@ import { useDebounce } from './hooks/useDebounce';
 import { useAuth } from './hooks/useAuth';
 import type { AuditLog, Task, TaskPayload } from './components/types';
 import { sanitizeInput } from './utils/sanitize';
+import { Sidebar } from './components/Sidebar';
 
 const TASKS_PER_PAGE = 5;
 const LOGS_PER_PAGE = 10;
@@ -210,15 +211,15 @@ const App = () => {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      {/* <aside className="sidebar">
         <div className="sidebar__logo">
           <div className="sidebar__logo-icon">T</div>
-          <span className="sidebar__logo-text">Task Manager</span>
+          <span className="sidebar__logo">Task Manager</span>
         </div>
         <nav className="sidebar__nav">
           <button
             type="button"
-            className={`nav-icon-btn ${activeTab === 'tasks' ? 'active' : ''}`}
+            // className={`nav-icon-btn ${activeTab === 'tasks' ? 'active' : ''}`}
             onClick={() => setActiveTab('tasks')}
             title="Tasks"
           >
@@ -228,10 +229,11 @@ const App = () => {
               <rect x="3" y="11" width="6" height="6" rx="1" fill="currentColor" />
               <rect x="11" y="11" width="6" height="6" rx="1" fill="currentColor" />
             </svg>
+            Tasks
           </button>
           <button
             type="button"
-            className={`nav-icon-btn ${activeTab === 'logs' ? 'active' : ''}`}
+            // className={`nav-icon-btn ${activeTab === 'logs' ? 'active' : ''}`}
             onClick={() => setActiveTab('logs')}
             title="Audit Logs"
           >
@@ -243,6 +245,7 @@ const App = () => {
                 strokeLinecap="round"
               />
             </svg>
+            Audit Logs
           </button>
         </nav>
         <div className="sidebar__logout">
@@ -258,7 +261,13 @@ const App = () => {
             </svg>
           </button>
         </div>
-      </aside>
+      </aside> */}
+
+      <Sidebar 
+    activeTab={activeTab}
+    onTabChange={setActiveTab}
+    onLogout={logout}
+      />
 
       <main className="content">
         <header className="topbar">

@@ -59,7 +59,7 @@ body::before {
   position: relative;
 }
 
-/* Sidebar - Fixed Position */
+/* Sidebar - Fixed Position
 .sidebar {
   position: fixed;
   left: 0;
@@ -181,6 +181,271 @@ body::before {
   border-color: rgba(239, 68, 68, 0.3);
 }
 
+
+/* Modern Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 280px;
+  height: 100vh;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Logo Section */
+.sidebar__logo {
+  padding: 24px 20px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sidebar__logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.sidebar__logo-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navigation */
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 16px;
+  flex: 1;
+}
+
+/* Navigation Items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(248, 250, 252, 0.7);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.nav-item:hover::before {
+  left: 100%;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.nav-item--active {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.nav-item--active:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateX(4px);
+}
+
+.nav-item__icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.nav-item:hover .nav-item__icon {
+  transform: scale(1.1);
+}
+
+.nav-item--active .nav-item__icon {
+  transform: scale(1.1);
+}
+
+.nav-item__text {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Logout Item */
+.nav-item--logout {
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.nav-item--logout:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fee2e2;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Sidebar Footer */
+.sidebar__footer {
+  margin-top: auto;
+  padding: 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Update main content to account for sidebar */
+.content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    flex-direction: row;
+    z-index: 1000;
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar__logo {
+    display: none;
+  }
+
+  .sidebar__nav {
+    flex-direction: row;
+    flex: 1;
+    padding: 12px 16px;
+    gap: 4px;
+  }
+
+  .sidebar__footer {
+    display: none;
+  }
+
+  .nav-item {
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 8px;
+    font-size: 0.8rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav-item__text {
+    font-size: 0.75rem;
+  }
+
+  .content {
+    margin-left: 0;
+    margin-bottom: 80px;
+    padding: 24px 20px;
+  }
+
+  /* Hide text on very small screens */
+  @media (max-width: 480px) {
+    .nav-item__text {
+      display: none;
+    }
+    
+    .nav-item {
+      padding: 12px 4px;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    width: 240px;
+  }
+
+  .content {
+    margin-left: 240px;
+    padding: 24px;
+  }
+}
+
+
+
 /* Main Content - Scrollable */
 .content {
   flex: 1;
@@ -209,7 +474,7 @@ body::before {
 }
 
 .content::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.3); */
 }
 
 /* Topbar */
@@ -1351,42 +1616,4 @@ tbody tr:last-child td {
     padding: 24px;
     max-width: 100%;
   }
-}
-
-/* Sidebar Navigation Buttons */
-.nav-icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  
-  /* FIX 1: Make background transparent by default so it's not a green block */
-  background-color: transparent; 
-  
-  /* FIX 2: Set a visible color for the icon (gray/white) */
-  color: #9ca3af; 
-}
-
-.nav-icon-btn:hover {
-  /* Optional: Slight hover effect */
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-}
-
-/* Active State (The selected tab) */
-.nav-icon-btn.active {
-  /* FIX 3: Only the ACTIVE button gets the green background */
-  background-color: #10B981; 
-  
-  /* FIX 4: The icon inside must be white to contrast with the green bg */
-  color: #ffffff; 
-}
-
-.nav-icon-btn--logout {
-  margin-top: auto; /* Pushes logout to bottom if using flex-col */
 }
